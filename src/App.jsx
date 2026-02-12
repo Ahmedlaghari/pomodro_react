@@ -4,7 +4,7 @@ import './App.css'
 import {useEffect} from "react";
 
 export default function  App() {
-    const[time,setTime] = useState(5)
+    const[time,setTime] = useState(25*60)
     const[isRunning, setIsRunning] = useState(false)
     useEffect(() => {
         let interval = null;
@@ -30,10 +30,19 @@ export default function  App() {
   return (
       <div className={`main ${isRunning ? 'isRunning' : ''}`}>
           <h1>Pomodoro Timer</h1>
+          {
+                !isRunning ? <button className="start-btn" onClick={() => setIsRunning(true)}>Start</button>:<button className="stop-btn" onClick={() => setIsRunning(false)}>Pause</button>
+          }
+          <div className="input-container">
+              <label htmlFor="timeInput">Set Time (minutes): </label>
+              <input
+                  id="timeInput"
+                  type="number"
+                  onChange={(e) => setTime(e.target.value * 60)}
+              />
+          </div>
 
         <div className="button-container">
-                <button className="start-btn" onClick={() => setIsRunning(true)}>Start</button>
-                <button className="stop-btn" onClick={() => setIsRunning(false)}>Pause</button>
                 <button className="reset-btn" onClick={() => { setTime(25*60); setIsRunning(false); }}>Reset</button>
             </div>
 
